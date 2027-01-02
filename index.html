@@ -672,9 +672,48 @@ main {
 
 .card-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
   margin-top: auto;
+}
+.map-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.map-row.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.btn-gmap {
+  background: #eff5ff;
+  color: #17386a;
+  border: 1.5px solid #c4d6f0;
+}
+.btn-gmap:hover {
+  background: #17386a;
+  color: #fff;
+  border-color: #17386a;
+}
+.btn-ymap {
+  background: #fff2f0;
+  color: #c92412;
+  border: 1.5px solid #f5cbc5;
+}
+.btn-ymap:hover {
+  background: #fc3f1d;
+  color: #fff;
+  border-color: #fc3f1d;
+}
+.btn-gmap svg, .btn-ymap svg {
+  flex: none;
+  transition: color 0.16s ease;
+}
+.btn-gmap svg { color: #1a73e8; }
+.btn-gmap:hover svg { color: #fff; }
+.btn-ymap svg { color: #fc3f1d; }
+.btn-ymap:hover svg { color: #fff; }
+.btn-map.off {
+  width: 100%;
 }
 .btn {
   height: 44px;
@@ -1175,7 +1214,7 @@ main {
 
 .qrs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px)); justify-content: start;
   gap: 18px;
 }
 .qr-card {
@@ -1423,7 +1462,7 @@ footer {
   }
   .card.is-single .card-actions {
     margin-top: 0;
-    min-width: 250px;
+    min-width: 230px;
   }
 }
 
@@ -1482,33 +1521,33 @@ footer {
 <script>
 /* ============================================================
    FILIALLAR RO‘YXATI: faqat shu joyni o‘zgartiring.
-   xarita: "" ichiga Google Maps havolasini qo‘ying.
-   Masalan: xarita:"https://maps.app.goo.gl/XXXXXXXX"
+   xarita: "" — Google Maps havolasi, yandex: "" — Yandex Maps havolasi.
+   Masalan: xarita: "https://maps.app.goo.gl/...", yandex: "https://yandex.uz/maps/..."
    ============================================================ */
 /* Ijtimoiy tarmoqlar: QR-kod havoladan o‘zi yasaladi. Havola bo‘sh bo‘lsa, ko‘rinmaydi. */
 const TARMOQLAR = [
   { nom: "YouTube",   belgi: "yt", havola: "" },
   { nom: "Instagram", belgi: "ig", havola: "https://www.instagram.com/mobicomuz" },
-  { nom: "Telegram",  belgi: "tg", havola: "https://t.me/+EQSKSqxfooY4NGYy" }
+  { nom: "Telegram",  belgi: "tg", havola: "" }
 ];
 
 const FILIALLAR = [
   { hudud: "Voha filiallari", royxat: [
-    { kod: "31", nom: "Samarqand", tel: "99 353 06 06", xarita: "" },
-    { kod: "70", nom: "Qarshi",    tel: "99 353 09 09", xarita: "" },
-    { kod: "77", nom: "Termiz",    tel: "99 353 05 05", xarita: "" },
-    { kod: "80", nom: "Buxoro",    tel: "99 353 08 08", xarita: "" },
-    { kod: "85", nom: "Navoiy",    tel: "77 355 10 10", xarita: "" },
-    { kod: "90", nom: "Urganch",   tel: "99 252 03 03", xarita: "" },
-    { kod: "95", nom: "Nukus",     tel: "99 160 13 13", xarita: "" }
+    { kod: "31", nom: "Samarqand", tel: "99 353 06 06", xarita: "", yandex: "" },
+    { kod: "70", nom: "Qarshi",    tel: "99 353 09 09", xarita: "https://www.google.com/maps/place/38%C2%B050'09.3%22N+65%C2%B046'57.7%22E/@38.8357965,65.7837371,14.54z/data=!4m4!3m3!8m2!3d38.835928!4d65.782687?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10331/karshi/?ll=65.783449%2C38.833761&mode=search&sll=65.782694%2C38.835917&text=38.835917%2C65.782694&z=16.83" },
+    { kod: "77", nom: "Termiz",    tel: "99 353 05 05", xarita: "", yandex: "" },
+    { kod: "80", nom: "Buxoro",    tel: "99 353 08 08", xarita: "https://www.google.com/maps/place/39%C2%B045'56.0%22N+64%C2%B025'39.0%22E/@39.7665561,64.4233176,13.75z/data=!4m4!3m3!8m2!3d39.765543!4d64.427502?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10330/bukhara/?ll=64.427443%2C39.765666&mode=search&sll=64.427500%2C39.765556&text=39.765556%2C64.427500&z=20.18" },
+    { kod: "85", nom: "Navoiy",    tel: "77 355 10 10", xarita: "https://www.google.com/maps/place/40%C2%B006'36.1%22N+65%C2%B022'43.6%22E/@40.110017,65.378772,16z/data=!4m4!3m3!8m2!3d40.110017!4d65.378772?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21947/navoi/?ll=65.380182%2C40.110188&mode=search&sll=65.378778%2C40.110028&text=40.110028%2C65.378778&z=16.67" },
+    { kod: "90", nom: "Urganch",   tel: "99 252 03 03", xarita: "https://www.google.com/maps/place/41%C2%B033'12.0%22N+60%C2%B037'08.1%22E/@41.5532534,60.6186009,20.75z/data=!4m4!3m3!8m2!3d41.553337!4d60.618916?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21105/urgench/house/kohna_urganch_ko_chasi_56a/YkkYcAZoQUUHQFprfXl0cn1kZQ==/?ll=60.618796%2C41.553199&z=21" },
+    { kod: "95", nom: "Nukus",     tel: "99 160 13 13", xarita: "", yandex: "" }
   ]},
   { hudud: "Vodiy filiallari", royxat: [
-    { kod: "40", nom: "Qo‘qon",    tel: "99 353 03 03", xarita: "" },
-    { kod: "50", nom: "Namangan",  tel: "99 353 04 04", xarita: "" },
-    { kod: "60", nom: "Andijon",   tel: "99 353 02 02", xarita: "" }
+    { kod: "40", nom: "Qo‘qon",    tel: "99 353 03 03", xarita: "", yandex: "" },
+    { kod: "50", nom: "Namangan",  tel: "99 353 04 04", xarita: "https://www.google.com/maps/place/40%C2%B059'27.5%22N+71%C2%B040'03.2%22E/@40.9909927,71.6674742,20.46z/data=!4m4!3m3!8m2!3d40.990973!4d71.667559?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21314/namangan/house/qo_qon_ko_chasi_169/Y0gYcAFoSUEEQFpqfXV4cXhhYw==/?ll=71.667614%2C40.990767&z=19" },
+    { kod: "60", nom: "Andijon",   tel: "99 353 02 02", xarita: "", yandex: "" }
   ]},
   { hudud: "Toshkent filiali", royxat: [
-    { kod: "44", nom: "O‘rikzor",  tel: "99 353 01 01", xarita: "" }
+    { kod: "44", nom: "O‘rikzor",  tel: "99 353 01 01", xarita: "", yandex: "" }
   ]}
 ];
 </script>
@@ -4159,7 +4198,10 @@ var qrcode = function() {
       for (const f of items) {
         const digits = f.tel.replace(/\D/g, "");
         const telHref = "tel:+998" + digits;
-        const hasMap = /^https:\/\//.test((f.xarita || "").trim());
+        const gUrl = (f.xarita || "").trim();
+        const yUrl = (f.yandex || "").trim();
+        const hasG = /^https:\/\//.test(gUrl);
+        const hasY = /^https:\/\//.test(yUrl);
         const cardCls = "card" + (isToshkent ? " is-toshkent" : "") + (items.length === 1 && !nq ? " is-single" : "");
 
         const copyBtn = el("button", {
@@ -4170,18 +4212,34 @@ var qrcode = function() {
         }, ico("copy", 17));
         copyBtn.addEventListener("click", () => copyText(f.tel, copyBtn));
 
-        const mapEl = hasMap
-          ? el("a", {
-              class: "btn btn-map",
-              href: f.xarita.trim(),
+        let mapSection;
+        if (hasG || hasY) {
+          const row = el("div", { class: "map-row" + (hasG && hasY ? "" : " single") });
+          if (hasG) {
+            row.append(el("a", {
+              class: "btn btn-gmap",
+              href: gUrl,
               target: "_blank",
               rel: "noopener",
-              "aria-label": f.nom + ": xaritada ochish"
-            }, ico("pin", 17), "Xarita")
-          : el("span", {
-              class: "btn btn-map off",
-              title: "Google Maps havolasi hali qo‘shilmagan"
-            }, ico("pin", 17), "Tez kunda");
+              "aria-label": f.nom + ": Google Maps’da ochish"
+            }, ico("pin", 15), "Google"));
+          }
+          if (hasY) {
+            row.append(el("a", {
+              class: "btn btn-ymap",
+              href: yUrl,
+              target: "_blank",
+              rel: "noopener",
+              "aria-label": f.nom + ": Yandex Maps’da ochish"
+            }, ico("pin", 15), "Yandex"));
+          }
+          mapSection = row;
+        } else {
+          mapSection = el("span", {
+            class: "btn btn-map off",
+            title: "Lokatsiya havolasi hali qo‘shilmagan"
+          }, ico("pin", 16), "Lokatsiya tez kunda");
+        }
 
         grid.append(el("article", { class: cardCls },
           el("div", { class: "card-head" },
@@ -4204,7 +4262,7 @@ var qrcode = function() {
           el("div", { class: "card-actions" },
             el("a", { class: "btn btn-call", href: telHref, "aria-label": f.nom + ": qo‘ng‘iroq qilish" },
               ico("tel", 16), "Qo‘ng‘iroq"),
-            mapEl
+            mapSection
           )
         ));
       }
