@@ -1621,6 +1621,7 @@ footer {
    FILIALLAR RO‘YXATI: faqat shu joyni o‘zgartiring.
    xarita: "" — Google Maps havolasi, yandex: "" — Yandex Maps havolasi.
    Masalan: xarita: "https://maps.app.goo.gl/...", yandex: "https://yandex.uz/maps/..."
+   manzil: "" — ixtiyoriy aniq manzil, nom ostida chiqadi.
    telegram: "" — filialning Telegram kanali, masalan: "https://t.me/kanal_nomi". Bo‘sh bo‘lsa, tugma ko‘rinmaydi.
    ============================================================ */
 /* Ijtimoiy tarmoqlar: QR-kod havoladan o‘zi yasaladi. Havola bo‘sh bo‘lsa, ko‘rinmaydi. */
@@ -1645,8 +1646,11 @@ const FILIALLAR = [
     { nom: "Namangan",  tel: "99 353 04 04", xarita: "https://www.google.com/maps/place/40%C2%B059'27.5%22N+71%C2%B040'03.2%22E/@40.9909927,71.6674742,20.46z/data=!4m4!3m3!8m2!3d40.990973!4d71.667559?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21314/namangan/house/qo_qon_ko_chasi_169/Y0gYcAFoSUEEQFpqfXV4cXhhYw==/?ll=71.667614%2C40.990767&z=19", telegram: "" },
     { nom: "Andijon",   tel: "99 353 02 02", xarita: "https://www.google.com/maps/place/40%C2%B049'29.5%22N+72%C2%B021'07.0%22E/@40.824849,72.35194,16z/data=!4m4!3m3!8m2!3d40.824849!4d72.35194?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10329/andijan/?ll=72.352334%2C40.813658&mode=search&sll=72.351944%2C40.824861&text=40.824861%2C72.351944&z=14.96", telegram: "" }
   ]},
-  { hudud: "Toshkent filiali", royxat: [
-    { nom: "O‘rikzor",  tel: "99 353 01 01", xarita: "https://www.google.com/maps/place/41%C2%B017'18.8%22N+69%C2%B008'56.0%22E/@41.2885467,69.148886,17z/data=!4m4!3m3!8m2!3d41.2885467!4d69.148886?entry=ttu", yandex: "https://yandex.uz/maps/10335/tashkent/house/burhoniddin_marginoniy_ko_chasi_22/YkAYdwNoQUUAQFprfX55eXhiYg==/?ll=69.148580%2C41.287956&z=17", telegram: "" }
+  { hudud: "Toshkent filiallari", royxat: [
+    { nom: "O‘rikzor Showroom", tel: "99 353 01 01", manzil: "«Center Mobile» binosi", xarita: "https://www.google.com/maps/place/41%C2%B017'18.8%22N+69%C2%B008'56.0%22E/@41.2885467,69.148886,17z/data=!4m4!3m3!8m2!3d41.2885467!4d69.148886?entry=ttu", yandex: "https://yandex.uz/maps/10335/tashkent/house/burhoniddin_marginoniy_ko_chasi_22/YkAYdwNoQUUAQFprfX55eXhiYg==/?ll=69.148580%2C41.287956&z=17", telegram: "" },
+    { nom: "O‘rikzor 51", tel: "99 861 07 77", manzil: "O‘rikzor bozori, 5-pavilyon, 51-do‘kon", xarita: "https://www.google.com/maps/place/41%C2%B017'08.0%22N+69%C2%B008'59.8%22E/@41.2855625,69.1499375,17z/data=!4m4!3m3!8m2!3d41.2855625!4d69.1499375?entry=ttu", yandex: "https://yandex.uz/maps/10335/tashkent/?ll=69.149938%2C41.285563&mode=search&sll=69.149938%2C41.285563&text=41.285563%2C69.149938&z=17", telegram: "" },
+    { nom: "O‘rikzor 61", tel: "97 480 63 63", manzil: "O‘rikzor bozori, 5-pavilyon, 61-do‘kon", xarita: "https://www.google.com/maps/place/Mobicom+O'rikzor+61+dokon/@41.2857191,69.149462,153m/data=!3m1!1e3!4m6!3m5!1s0x38ae899fd0af9129:0x4eb96c973e1a4e17!8m2!3d41.2855625!4d69.1499375!16s%2Fg%2F11mt0ypmwk?entry=ttu", yandex: "https://yandex.uz/maps/10335/tashkent/?ll=69.149938%2C41.285563&mode=search&sll=69.149938%2C41.285563&text=41.285563%2C69.149938&z=17", telegram: "" },
+    { nom: "Izza Showroom", tel: "99 881 07 77", manzil: "", xarita: "https://www.google.com/maps/place/Mobicom+Izza/@41.2713933,69.146145,153m/data=!3m1!1e3!4m6!3m5!1s0x38ae89ac3c60368b:0xd8bc92715de377ed!8m2!3d41.2713125!4d69.1460625!16s%2Fg%2F11yts4fkld?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10335/tashkent/?ll=69.146063%2C41.271313&mode=search&sll=69.146063%2C41.271313&text=41.271313%2C69.146063&z=17", telegram: "" }
   ]}
 ];
 </script>
@@ -4306,7 +4310,7 @@ var qrcode = function() {
       if (activeRegion !== "all" && activeRegion !== String(idx)) return;
       const items = g.royxat.filter(f => {
         if (!nq) return true;
-        const hay = norm(f.nom + " " + g.hudud);
+        const hay = norm(f.nom + " " + (f.manzil || "") + " " + g.hudud);
         const telDigits = f.tel.replace(/\D/g, "");
         return hay.includes(nq) || (nqDigits.length > 0 && telDigits.includes(nqDigits));
       });
@@ -4385,7 +4389,7 @@ var qrcode = function() {
           el("div", { class: "card-head" },
             el("div", {},
               el("h3", { class: "card-city" }, f.nom),
-              el("div", { class: "card-sub" }, shortLabel(g.hudud) + " hududi")
+              el("div", { class: "card-sub" }, f.manzil || shortLabel(g.hudud) + " hududi")
             )
           ),
           el("div", { class: "card-phone-row" },
