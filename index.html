@@ -591,32 +591,6 @@ main {
   font-size: 13px;
   color: var(--muted);
 }
-.code-badge {
-  flex: none;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 48px;
-  padding: 6px 9px;
-  border-radius: 11px;
-  background: var(--tint);
-  border: 1px solid #d2ddee;
-  color: var(--navy);
-  line-height: 1;
-}
-.code-badge span {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--soft);
-  margin-bottom: 2px;
-}
-.code-badge b {
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-}
 
 .card-phone-row {
   display: flex;
@@ -755,15 +729,6 @@ main {
 .card.is-toshkent::before {
   background: var(--red);
   opacity: 1;
-}
-.card.is-toshkent .code-badge {
-  background: var(--red-soft);
-  border-color: rgba(237, 28, 47, 0.28);
-  color: var(--red-dark);
-}
-.card.is-toshkent .code-badge span {
-  color: var(--red-dark);
-  opacity: 0.85;
 }
 
 .empty-state {
@@ -1533,21 +1498,21 @@ const TARMOQLAR = [
 
 const FILIALLAR = [
   { hudud: "Voha filiallari", royxat: [
-    { kod: "31", nom: "Samarqand", tel: "99 353 06 06", xarita: "https://www.google.com/maps/place/39%C2%B039'59.3%22N+66%C2%B055'36.8%22E/@39.66647,66.926878,17z/data=!4m4!3m3!8m2!3d39.66647!4d66.926878?entry=ttu", yandex: "https://yandex.uz/maps/org/mobicom/154971403144/?ll=66.927013%2C39.666083&z=17" },
-    { kod: "70", nom: "Qarshi",    tel: "99 353 09 09", xarita: "https://www.google.com/maps/place/38%C2%B050'09.3%22N+65%C2%B046'57.7%22E/@38.8357965,65.7837371,14.54z/data=!4m4!3m3!8m2!3d38.835928!4d65.782687?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10331/karshi/?ll=65.783449%2C38.833761&mode=search&sll=65.782694%2C38.835917&text=38.835917%2C65.782694&z=16.83" },
-    { kod: "77", nom: "Termiz",    tel: "99 353 05 05", xarita: "https://www.google.com/maps/place/37%C2%B014'55.1%22N+67%C2%B018'24.7%22E/@37.2483717,67.3058169,18.67z/data=!4m4!3m3!8m2!3d37.248626!4d67.306852?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10338/termez/?ll=67.306947%2C37.248138&mode=search&sll=67.306861%2C37.248639&text=37.248639%2C67.306861&z=17.19" },
-    { kod: "80", nom: "Buxoro",    tel: "99 353 08 08", xarita: "https://www.google.com/maps/place/39%C2%B045'56.0%22N+64%C2%B025'39.0%22E/@39.7665561,64.4233176,13.75z/data=!4m4!3m3!8m2!3d39.765543!4d64.427502?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10330/bukhara/?ll=64.427443%2C39.765666&mode=search&sll=64.427500%2C39.765556&text=39.765556%2C64.427500&z=20.18" },
-    { kod: "85", nom: "Navoiy",    tel: "77 355 10 10", xarita: "https://www.google.com/maps/place/40%C2%B006'36.1%22N+65%C2%B022'43.6%22E/@40.110017,65.378772,16z/data=!4m4!3m3!8m2!3d40.110017!4d65.378772?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21947/navoi/?ll=65.380182%2C40.110188&mode=search&sll=65.378778%2C40.110028&text=40.110028%2C65.378778&z=16.67" },
-    { kod: "90", nom: "Urganch",   tel: "99 252 03 03", xarita: "https://www.google.com/maps/place/41%C2%B033'12.0%22N+60%C2%B037'08.1%22E/@41.5532534,60.6186009,20.75z/data=!4m4!3m3!8m2!3d41.553337!4d60.618916?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21105/urgench/house/kohna_urganch_ko_chasi_56a/YkkYcAZoQUUHQFprfXl0cn1kZQ==/?ll=60.618796%2C41.553199&z=21" },
-    { kod: "95", nom: "Nukus",     tel: "99 160 13 13", xarita: "https://www.google.com/maps/place/42%C2%B027'37.7%22N+59%C2%B036'42.0%22E/@42.46046,59.61167,16z/data=!4m4!3m3!8m2!3d42.46046!4d59.61167?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10337/nukus/?ll=59.611502%2C42.460454&mode=search&sll=59.611667%2C42.460472&text=42.460472%2C59.611667&z=17.19" }
+    { nom: "Samarqand", tel: "99 353 06 06", xarita: "https://www.google.com/maps/place/39%C2%B039'59.3%22N+66%C2%B055'36.8%22E/@39.66647,66.926878,17z/data=!4m4!3m3!8m2!3d39.66647!4d66.926878?entry=ttu", yandex: "https://yandex.uz/maps/org/mobicom/154971403144/?ll=66.927013%2C39.666083&z=17" },
+    { nom: "Qarshi",    tel: "99 353 09 09", xarita: "https://www.google.com/maps/place/38%C2%B050'09.3%22N+65%C2%B046'57.7%22E/@38.8357965,65.7837371,14.54z/data=!4m4!3m3!8m2!3d38.835928!4d65.782687?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10331/karshi/?ll=65.783449%2C38.833761&mode=search&sll=65.782694%2C38.835917&text=38.835917%2C65.782694&z=16.83" },
+    { nom: "Termiz",    tel: "99 353 05 05", xarita: "https://www.google.com/maps/place/37%C2%B014'55.1%22N+67%C2%B018'24.7%22E/@37.2483717,67.3058169,18.67z/data=!4m4!3m3!8m2!3d37.248626!4d67.306852?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10338/termez/?ll=67.306947%2C37.248138&mode=search&sll=67.306861%2C37.248639&text=37.248639%2C67.306861&z=17.19" },
+    { nom: "Buxoro",    tel: "99 353 08 08", xarita: "https://www.google.com/maps/place/39%C2%B045'56.0%22N+64%C2%B025'39.0%22E/@39.7665561,64.4233176,13.75z/data=!4m4!3m3!8m2!3d39.765543!4d64.427502?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10330/bukhara/?ll=64.427443%2C39.765666&mode=search&sll=64.427500%2C39.765556&text=39.765556%2C64.427500&z=20.18" },
+    { nom: "Navoiy",    tel: "77 355 10 10", xarita: "https://www.google.com/maps/place/40%C2%B006'36.1%22N+65%C2%B022'43.6%22E/@40.110017,65.378772,16z/data=!4m4!3m3!8m2!3d40.110017!4d65.378772?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21947/navoi/?ll=65.380182%2C40.110188&mode=search&sll=65.378778%2C40.110028&text=40.110028%2C65.378778&z=16.67" },
+    { nom: "Urganch",   tel: "99 252 03 03", xarita: "https://www.google.com/maps/place/41%C2%B033'12.0%22N+60%C2%B037'08.1%22E/@41.5532534,60.6186009,20.75z/data=!4m4!3m3!8m2!3d41.553337!4d60.618916?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21105/urgench/house/kohna_urganch_ko_chasi_56a/YkkYcAZoQUUHQFprfXl0cn1kZQ==/?ll=60.618796%2C41.553199&z=21" },
+    { nom: "Nukus",     tel: "99 160 13 13", xarita: "https://www.google.com/maps/place/42%C2%B027'37.7%22N+59%C2%B036'42.0%22E/@42.46046,59.61167,16z/data=!4m4!3m3!8m2!3d42.46046!4d59.61167?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10337/nukus/?ll=59.611502%2C42.460454&mode=search&sll=59.611667%2C42.460472&text=42.460472%2C59.611667&z=17.19" }
   ]},
   { hudud: "Vodiy filiallari", royxat: [
-    { kod: "40", nom: "Qo‘qon",    tel: "99 353 03 03", xarita: "", yandex: "" },
-    { kod: "50", nom: "Namangan",  tel: "99 353 04 04", xarita: "https://www.google.com/maps/place/40%C2%B059'27.5%22N+71%C2%B040'03.2%22E/@40.9909927,71.6674742,20.46z/data=!4m4!3m3!8m2!3d40.990973!4d71.667559?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21314/namangan/house/qo_qon_ko_chasi_169/Y0gYcAFoSUEEQFpqfXV4cXhhYw==/?ll=71.667614%2C40.990767&z=19" },
-    { kod: "60", nom: "Andijon",   tel: "99 353 02 02", xarita: "https://www.google.com/maps/place/40%C2%B049'29.5%22N+72%C2%B021'07.0%22E/@40.824849,72.35194,16z/data=!4m4!3m3!8m2!3d40.824849!4d72.35194?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10329/andijan/?ll=72.352334%2C40.813658&mode=search&sll=72.351944%2C40.824861&text=40.824861%2C72.351944&z=14.96" }
+    { nom: "Qo‘qon",    tel: "99 353 03 03", xarita: "", yandex: "" },
+    { nom: "Namangan",  tel: "99 353 04 04", xarita: "https://www.google.com/maps/place/40%C2%B059'27.5%22N+71%C2%B040'03.2%22E/@40.9909927,71.6674742,20.46z/data=!4m4!3m3!8m2!3d40.990973!4d71.667559?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/21314/namangan/house/qo_qon_ko_chasi_169/Y0gYcAFoSUEEQFpqfXV4cXhhYw==/?ll=71.667614%2C40.990767&z=19" },
+    { nom: "Andijon",   tel: "99 353 02 02", xarita: "https://www.google.com/maps/place/40%C2%B049'29.5%22N+72%C2%B021'07.0%22E/@40.824849,72.35194,16z/data=!4m4!3m3!8m2!3d40.824849!4d72.35194?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D", yandex: "https://yandex.uz/maps/10329/andijan/?ll=72.352334%2C40.813658&mode=search&sll=72.351944%2C40.824861&text=40.824861%2C72.351944&z=14.96" }
   ]},
   { hudud: "Toshkent filiali", royxat: [
-    { kod: "44", nom: "O‘rikzor",  tel: "99 353 01 01", xarita: "https://www.google.com/maps/place/41%C2%B017'18.8%22N+69%C2%B008'56.0%22E/@41.2885467,69.148886,17z/data=!4m4!3m3!8m2!3d41.2885467!4d69.148886?entry=ttu", yandex: "https://yandex.uz/maps/10335/tashkent/house/burhoniddin_marginoniy_ko_chasi_22/YkAYdwNoQUUAQFprfX55eXhiYg==/?ll=69.148580%2C41.287956&z=17" }
+    { nom: "O‘rikzor",  tel: "99 353 01 01", xarita: "https://www.google.com/maps/place/41%C2%B017'18.8%22N+69%C2%B008'56.0%22E/@41.2885467,69.148886,17z/data=!4m4!3m3!8m2!3d41.2885467!4d69.148886?entry=ttu", yandex: "https://yandex.uz/maps/10335/tashkent/house/burhoniddin_marginoniy_ko_chasi_22/YkAYdwNoQUUAQFprfX55eXhiYg==/?ll=69.148580%2C41.287956&z=17" }
   ]}
 ];
 </script>
@@ -1598,7 +1563,7 @@ const FILIALLAR = [
     <div class="search-box">
       <svg class="ico-search" width="20" height="20" aria-hidden="true"><use href="#search"/></svg>
       <label class="sr-only" for="q">Filial qidirish</label>
-      <input id="q" type="search" autocomplete="off" placeholder="Shahar, kod yoki raqam qidirish... (masalan: Samarqand, 44)">
+      <input id="q" type="search" autocomplete="off" placeholder="Shahar yoki telefon raqami... (masalan: Samarqand)">
       <button type="button" class="search-clear" id="q-clear" aria-label="Qidiruvni tozalash">
         <svg width="18" height="18" aria-hidden="true"><use href="#close"/></svg>
       </button>
@@ -4182,7 +4147,7 @@ var qrcode = function() {
       if (activeRegion !== "all" && activeRegion !== String(idx)) return;
       const items = g.royxat.filter(f => {
         if (!nq) return true;
-        const hay = norm(f.nom + " " + f.kod + " " + g.hudud);
+        const hay = norm(f.nom + " " + g.hudud);
         const telDigits = f.tel.replace(/\D/g, "");
         return hay.includes(nq) || (nqDigits.length > 0 && telDigits.includes(nqDigits));
       });
@@ -4246,10 +4211,6 @@ var qrcode = function() {
             el("div", {},
               el("h3", { class: "card-city" }, f.nom),
               el("div", { class: "card-sub" }, shortLabel(g.hudud) + " hududi")
-            ),
-            el("span", { class: "code-badge", "aria-label": "Filial kodi " + f.kod },
-              el("span", {}, "Kod"),
-              el("b", {}, f.kod)
             )
           ),
           el("div", { class: "card-phone-row" },
@@ -4295,7 +4256,7 @@ var qrcode = function() {
       listBox.append(el("div", { class: "empty-state" },
         el("span", { class: "empty-ico" }, ico("search", 26)),
         el("h3", {}, "Filial topilmadi"),
-        el("p", {}, "«" + query.trim() + "» bo‘yicha natija chiqmadi. Boshqa nom yoki kod kiriting."),
+        el("p", {}, "«" + query.trim() + "» bo‘yicha natija chiqmadi. Boshqa nom yoki raqam kiriting."),
         resetBtn
       ));
     }
