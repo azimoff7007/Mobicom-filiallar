@@ -631,6 +631,23 @@ main {
 .phone-link:hover {
   color: var(--red);
 }
+.phone-tools {
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
+.tg-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #229ed9;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: background 0.16s ease;
+}
+.tg-btn:hover { background: #0b6a99; }
 .copy-btn {
   flex: none;
   width: 36px;
@@ -1586,7 +1603,7 @@ footer {
 @media print {
   body { background: #fff; }
   .hero { background: #17386a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding-bottom: 24px; }
-  .nav-pills, .theme-btn, .controls-wrap, .copy-btn, .cc-copy, .toast { display: none !important; }
+  .nav-pills, .theme-btn, .controls-wrap, .phone-tools, .cc-copy, .toast { display: none !important; }
   .card { break-inside: avoid; box-shadow: none; border-color: #c5d1e2; }
   .brands-section { background: #f3f6fb !important; color: #102442 !important; padding-block: 32px; }
   .brands-head h2, .brands-head p, .parent-node-text b, .parent-node-text small, .brands-note, .brands-note b { color: #102442 !important; }
@@ -4372,7 +4389,17 @@ var qrcode = function() {
               el("small", {}, "+998"),
               f.tel
             ),
-            copyBtn
+            el("span", { class: "phone-tools" },
+              el("a", {
+                class: "tg-btn",
+                href: "https://t.me/+998" + digits,
+                target: "_blank",
+                rel: "noopener",
+                title: "Telegramda yozish",
+                "aria-label": f.nom + ": Telegramda yozish"
+              }, ico("tg", 18)),
+              copyBtn
+            )
           ),
           actions
         ));
